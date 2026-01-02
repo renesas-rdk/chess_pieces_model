@@ -6,8 +6,8 @@ import shutil
 # Source folder
 src_folder = "<YOUR-PATH>/ChessPiecesdetection.v*i.yolov8/train/images"
 
-# Destination folder (create if not exists)
-dst_folder = "<YOUR-PATH>/calib_data_set"
+# Default destination folder (create if not exists)
+dst_folder = "./yolov8_chess_pieces_calib_dataset"
 os.makedirs(dst_folder, exist_ok=True)
 
 # List all JPG images

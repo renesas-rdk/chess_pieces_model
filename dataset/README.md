@@ -27,6 +27,6 @@ This script generates a **calibration dataset** for model quantization by random
 ## Usage
 
 ```python
-# Update the path to the src and dst of dataset in the script before running
+# Update the path to the src path of dataset in the script before running
 python generate_calib_dataset.py
 ```
