@@ -16,17 +16,25 @@ Please download it as YOLOv8 format.
 
 ## Script Purpose
 
-This script generates a **calibration dataset** for model quantization by randomly sampling images from the training set.
+`generate_calib_dataset.py` picks the calibration images for the RUHMI MPU
+DRP-AI3 quantization (see [compilation](../compilation/README.md)). The
+DRP-AI Quantizer needs 20 to 50 representative images per class, so the
+script keeps a class-balanced subset of the training split instead of
+copying random images.
 
 ### What it does:
-1. **Scans** the training images directory for JPG files
-2. **Randomly selects** 200 images from the training set
-3. **Copies** selected images to a calibration dataset folder
-4. **Creates** a representative subset for quantization calibration
+1. **Shuffles** the images of the split with a fixed seed
+2. **Keeps** an image while one of its labeled classes has fewer than
+   `--per-class` images so far
+3. **Copies** the kept images to the output directory
+
+With `--per-class 30` it keeps about 140 of the training images.
 
 ## Usage
 
-```python
-# Update the path to the src path of dataset in the script before running
-python generate_calib_dataset.py
+```bash
+python3 generate_calib_dataset.py <dataset>/train <output dir> --per-class 30
 ```
+
+`<dataset>/train` must contain the `images/` and `labels/` directories. The
+output directory must not exist yet.

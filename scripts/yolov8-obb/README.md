@@ -4,8 +4,6 @@
 
 This script converts a YOLOv8-OBB `.pt` model to ONNX and extracts the raw detection head outputs before post-processing. The generated `_cut.onnx` model is intended for downstream compilation and inference workflows that need direct head outputs instead of the full Ultralytics post-processing graph.
 
-Reference: [How to convert yolov8_onnx models for V2H](https://github.com/renesas-rz/rzv_drp-ai_tvm/blob/main/docs/model_list/how_to_convert/How_to_convert_yolov8_onnx_models_V2H.md)
-
 ## Features
 
 - Converts YOLOv8-OBB `.pt` models to ONNX using Ultralytics
