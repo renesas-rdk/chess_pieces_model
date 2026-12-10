@@ -6,9 +6,15 @@ This repository contains three YOLOv8 models in different formats for various de
 
 | Model | Format | Description |
 |-------|--------|-------------|
-| `yolov8l_chess_pieces.pt` | PyTorch | Original trained model |
-| `yolov8l_chess_pieces.onnx` | ONNX | Full model with post-processing |
-| `yolov8l_chess_pieces_cut.onnx` | ONNX | Raw outputs (no post-processing) |
+| `yolov8l_chess_pieces.pt` | PyTorch | Trained model (1024 x 1024 input) |
+| `yolov8l_chess_pieces.onnx` | ONNX | Full model with post-processing, 1024 x 1024 input |
+| `yolov8l_chess_pieces_cut.onnx` | ONNX | Raw outputs (no post-processing), 1024 x 1024 input |
+
+The current model was fine-tuned from the previous 640 x 640 checkpoint at an
+input size of 1024 x 1024 on version 4 of the `chesspieces-ouzpk` Roboflow
+dataset, which has camera frames of the demo chessboard, for 60 epochs. It
+reaches a mAP50 of 0.999 on the validation split, in FP32 and after
+compilation with RUHMI MPU DRP-AI3 on the RZ/V2H.
 
 ## How to retrain
 
@@ -34,4 +40,14 @@ model.info()
 # Train the model with 500 epochs and set the input image size is 640x640
 # The number of epochs and other Ultralytics parameter can be changed to adapt to your requirements
 results = model.train(data="<path-to-the-dataset-folder>/ChessPiecesdetection.v*i.yolov8/data.yaml", epochs=500, imgsz=640)
+```
+
+To fine-tune the current model on new camera frames at the input size of the
+RZ/V2H ROS 2 package:
+
+```python
+from ultralytics import YOLO
+
+model = YOLO('yolov8l_chess_pieces.pt')
+model.train(data="<dataset>/data.yaml", imgsz=1024, epochs=60, patience=15, batch=4)
 ```

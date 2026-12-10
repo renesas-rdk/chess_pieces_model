@@ -35,8 +35,9 @@ export CHESS_EXPORT_DIR=/path/to/export
 
 ## 1. Export the Cut ONNX Model
 
-The ROS 2 node crops a square region of the camera frame and resizes it to
-1024 x 1024, so export the model with an input size of 1024
+`models/yolov8l_chess_pieces_cut.onnx` is already exported with the 1024 x 1024
+input that the ROS 2 node uses (it crops a square region of the camera frame
+and resizes it to 1024 x 1024). Export it again only after retraining
 (see [scripts/yolov8](../scripts/yolov8/README.md)):
 
 ```bash
@@ -46,9 +47,8 @@ printf '%s\n%s\n' $CHESS_EXPORT_DIR/yolov8l_chess_pieces.pt 1024 | \
     python3 $CHESS_PIECES_MODELS_PATH/scripts/yolov8/convert_and_cut_yolov8_detect_onnx.py
 ```
 
-This writes `$CHESS_EXPORT_DIR/yolov8l_chess_pieces_cut.onnx` with input
-`[1, 3, 1024, 1024]`. The `yolov8l_chess_pieces_cut.onnx` file stored in
-`models/` has a 640 x 640 input and does not match the ROS 2 package.
+This writes `$CHESS_EXPORT_DIR/yolov8l_chess_pieces_cut.onnx`. The commands
+below use the stored model; replace its path with this file after an export.
 
 ## 2. Select the Calibration Images
 
@@ -70,7 +70,7 @@ cp $HAND_MODELS_DIR/compilation/compile_onnx_model_quant_yolov8_fhd_crop.py \
 cd $REPO_ROOT/tutorials
 
 python3 compile_onnx_model_quant_yolov8_fhd_crop.py \
-    $CHESS_EXPORT_DIR/yolov8l_chess_pieces_cut.onnx \
+    $CHESS_PIECES_MODELS_PATH/models/yolov8l_chess_pieces_cut.onnx \
     -o $CHESS_EXPORT_DIR/yolov8l_chess_pieces \
     -t $SDK -d $TRANSLATOR -c $QUANTIZER \
     -s 1,3,1024,1024 \
